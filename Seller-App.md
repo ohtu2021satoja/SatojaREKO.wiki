@@ -15,7 +15,7 @@
 
   - should we offer an option to add a photo from Facebook?
 
-- when user selects their first market to sell in, we ask for additional info (company name, address, ZIP code, municipality, business ID, web page and about section)
+- when user selects their first market to sell in, we ask for additional info (company name, address, ZIP code, municipality, business ID, web site url and about section)
 
 - client stores updated user object in a reducer (AuthedUser)
 
