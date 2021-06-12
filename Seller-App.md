@@ -27,7 +27,7 @@
 
     - option 3: some time after a change has been made
 
-- client sends updated user object to the server (PUT or PATCH, /api/users/:id, {user})
+- client sends updated user object to the server (PUT, /api/users/:id, {user})
 
 - **new feature suggestion**: user has an option to preview their [Public Profile Page (Julkinen Profiili)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/63bbb74d-157d-462c-beb2-576f55a27e21/)
 
