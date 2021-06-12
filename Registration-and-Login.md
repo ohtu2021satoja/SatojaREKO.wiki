@@ -1,5 +1,5 @@
 
-### [1. User registration (Tarkista ja täytä tiedot)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/7c30dc8b-35f9-46e5-ae73-7205288861dd/){:target="_blank"}
+### [1. User registration (Tarkista ja täytä tiedot)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/7c30dc8b-35f9-46e5-ae73-7205288861dd/?target=_blank)
 
 - user authorises registration with Facebook
 
