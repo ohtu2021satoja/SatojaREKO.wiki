@@ -16,7 +16,7 @@
 - client posts new user object to the server (POST, api/users)
 
 
-### 2. [User login (Facebook kirjautuminen)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/ecb85224-1594-44ef-934a-4223c2b76e9b/)
+### [2. User login (Facebook kirjautuminen)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/ecb85224-1594-44ef-934a-4223c2b76e9b/)
 
 - user authorises login with Facebook
 
@@ -33,37 +33,41 @@
 
 - client fetches user object from a reducer (AuthedUser)
 
-- option 1: user gets directed to Home Page 
+  - option 1: user gets directed to [Home Page (Etusivu)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/)
 
-- option 2: user gets directed to a page based on their status (seller / buyer)
-    - if user is a seller, they get directed to Orders Page 1 (Tilaukset 1)
-    - if user is a buyer, they get directed to Map Page (Kartta)
-    - if user is a buyer and a seller, they get directed to Home Page (Etusivu)
+  - option 2: user gets directed to a page based on their status (seller / buyer)
+
+    - if user is a seller, they get directed to [Orders Page 1 (Tilaukset 1)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/81977181-6f57-4761-a834-4c1fab0bf2a3/)
+
+    - if user is a buyer, they get directed to [Map Page (Kartta)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/67a0fe65-7bc9-481c-aa51-929bec912d69/)
+
+    - if user is a buyer and a seller, they get directed to [Home Page (Etusivu)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/)
 
 
-### 4. [Home Page (Etusivu)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/)
+### [4. Home Page (Etusivu)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/)
 
-- if user taps on "Ostan lähiruokaa" on their first visit, they get directed to Welcome Page (Täällä taas!)
-    - for this, login counter needs to be added to user object
+- **new feature suggestion**: if user taps on "Ostan lähiruokaa" on their first visit, they get directed to Buyer's Welcome Page -akin to [Seller's Welcome Page (Täällä taas!)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/9921b2e1-10fe-4eb9-8ff8-a62bb0112259/)
 
-- if user (who has previously used the app) taps on "Ostan lähiruokaa", they get directed to Map Page (Kartta)
+  - for this, login counter needs to be added to user object
 
-- if user taps on "Myyn lähiruokaa", but has no markets assigned, they get directed to Welcome Page (Täällä taas!)
+- if user taps on "Ostan lähiruokaa", they get directed to [Map Page (Kartta)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/67a0fe65-7bc9-481c-aa51-929bec912d69/)
 
-- if user (who has previously used the app) taps on "Myyn lähiruokaa" and has markets assigned, they get directed to Orders Page 1 (Tilaukset 1) 
+- if user taps on "Myyn lähiruokaa", but has no markets assigned, they get directed to [Seller's Welcome Page (Täällä taas!)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/9921b2e1-10fe-4eb9-8ff8-a62bb0112259/)
 
-- if user selects "Ota Yhteyttä", they get Directed to Contact Page
+- if user taps on "Myyn lähiruokaa" and has markets assigned, they get directed to [Orders Page 1 (Tilaukset 1)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/81977181-6f57-4761-a834-4c1fab0bf2a3/)
+
+- if user selects "Ota Yhteyttä", they get Directed to Contact Page (Ota Yhteyttä)
 
 
 ### 5. Contact Page (Ota Yhteyttä)
 
 - user fills the contact form (email, message) and submits
 
-- message is sent to site admin email (satojareko@gmail.com)
+- message is sent to site admin email
 
-- if successfull, user is notified or receives confirmation email
+  - if successful, user is notified or receives confirmation email
 
-- if delivery fails, user is notified
+  - if delivery fails, user is notified 
 
 - option 1: user can navigate back to the previous page by tapping on a back arrow  
 
