@@ -1,0 +1,244 @@
+### 0. [Welcome Page (Täällä taas!)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/9921b2e1-10fe-4eb9-8ff8-a62bb0112259/)
+
+- this page is only shown to user, who has no markets assigned (new seller)
+
+- includes a short welcoming message
+
+- prompts user to start selling by updating their profile and choosing the markets they want to sell in
+    - there is a link to Seller's Profile Page (Tuottajan profiili)
+
+
+### 1. [Seller's Profile Page (Tuottajan profiili)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/b362c90a-cce0-4cf2-aa09-f3a270cdec31/)
+
+- user can add a photo to their profile
+    - should we offer an option to add a photo form Facebook?
+
+- user can update their info
+
+- when user selects their first market to sell in, we ask for additional info (company name, address, ZIP code, municipality, business ID, web page and about section)
+
+- client stores updated user object in a reducer (AuthedUser)
+    - when that happens is still beeing looked at
+        - option 1: after value of form input changes
+        - option 2: when user navigates away from the Profile Page
+        - option 3: some time after a change has been made
+
+- client sends updated user object to the server (PUT or PATCH, /api/users/:id)
+    - when that happens is still beeing looked at
+        - option 1: when user navigates away from the Profile Page
+        - option 2: some time after a change has been made
+
+- **new feature suggestion**: user has an option to preview their [Public Profile Page (Julkinen Profiili)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/63bbb74d-157d-462c-beb2-576f55a27e21/)
+
+
+### 2. [Orders Page 1 (Tilaukset 1)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/81977181-6f57-4761-a834-4c1fab0bf2a3/)
+
+- option 1: client fetches user's **current events** from a reducer (sellerEvents)
+    - if no events are returned, client gets user's **current events** from the server (GET, api/events/seller/:id) 
+        - if no events are returned form the server, user is prompted to add products
+        - if server returns user's events, client stores them in a reducer (sellerEvents)
+
+- option 2: as above, but all user's events (past and present) are returned and stored in a reducer (sellerEvents)
+
+- **current events** are sorted by date (ascending order)
+
+- user can tap on an event to view current orders for that event
+    - user gets directed to Orders Page 2 (Tilaukset 2)
+
+- user can tap on Order History (Tilaushistoria-nappi) to view past orders
+    - user gets directed to Order History Page (Tilaushistoria)
+
+- user can tap on Cancelled and Deleted Orders (Peruutetut tilaukset & Tilauksista poistetut tuotteet -nappi)
+    - user gets directed to Cancelled and Deleted Orders Page (Peruutetut tilaukset & Tilauksista poistetut tuotteet)
+
+
+### 3. Orders Page 2 (Tilaukset 2)
+
+- option 1: user's **current orders and buyers** for the events are passed as props from Orders Page 1 (Tilaukset 1) or Own Public Profile Page (Oma julkinen profiili)
+
+- option 2: client gets **current orders and buyers** from the server (??)
+
+A. [Products Tab (Tuotteet-välilehti)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/b6cc7f55-a9ec-40a0-87c0-60e8e50e8deb/)
+    - initially user can see which products have been ordered for the upcoming event and at what quantity
+
+    - if user taps on one of the listed products, a list of buyers for that product will be shown (amount purchased, total price, name and order number)
+        - should there be a down arrow indiating that product info can be extended?
+
+    - if user taps on the arrow icon on the right side of the buyer info, they get directed to [Buyers Tab (Tilaajat-välilehti)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/d34bd634-9d77-48f0-a28c-fee7fc72233f/) where the order details of the chosen buyer are shown extended
+
+B. [Buyers Tab (Tilaajat-välilehti)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/993b2557-2360-4d33-be2b-13402b4c4520/)
+    - initially user can see a list of buyers who have ordered products to be delivered at the upcoming event 
+    
+    - if user taps on the down arrow on the right side next to the buyer's name, the buyer's order will be shown extended
+        - arrow direction changes to up
+
+    - user has a option to delete the buyer's order
+
+- user can return to Orders Page 1 (Tilaukset 1) by tapping on the back arrow
+
+
+### 4. [Order History Page 1 (Tilaushistoria 1)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/2e0dfd8d-b56f-44c7-83cb-3c8125be317a/)
+
+- option 1: user's **past events** are passed as props from Orders Page 1 (Tilaukset 1)
+
+- option 2: client gets seller's **past events** from the server (GET, api/events/seller/:id)
+
+- **past events** are sorted by date (descending order)
+
+- user can tap on an event to view past orders for that event
+    - user gets directed to Order History Page 2 (Tilaushistoria 2)
+
+
+### 4. Order History Page 2 (Tilaushistoria 2) - akin to [Cancelled Orders Page (Peruutut tilaukset)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/9c05081e-d089-4991-8a26-ff65c5a29150/)
+
+- option 1: **buyers and their orders** from the user for the past events are passed as props from Order History Page 1 (Tilaushistoria 1)
+
+- option 2: client gets **buyers and their orders** from the server (??)
+
+- user can view what each buyer has ordered by tapping on the buyer's name 
+
+- user can return to Order History Page 1 (Tilaushistoria 1) by tapping on the back arrow
+
+
+### 5. [Cancelled and Deleted Orders Page (Peruutetut tilaukset & Tilauksista poistetut tuotteet)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/093b754d-c6f4-47c3-84ef-f6875242dc0d/)
+
+- option 1: user's **past and present events** are passed as props from Orders Page 1 (Tilaukset 1)
+
+- option 2: client gets seller's **past and present events** from the server (GET, api/events/seller/:id)
+
+- only the events that have cancelled or deleted orders will be shown and sorted by date (descending order)
+
+- user can tap on an event to view cancelled or deleted orders for that event
+    - user gets directed to Cancelled Orders Page (Peruutut Tilaukset)
+
+
+### 6. [Cancelled Orders Page (Peruutut Tilaukset)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/9c05081e-d089-4991-8a26-ff65c5a29150/)
+
+- option 1: **buyers who have cancelled orders or products** posted by the user for the events are passed as props from Order History Page 1 (Tilaushistoria 1)
+
+- option 2: client gets **buyers who have cancelled orders or products** posted by the user for the events from the server (??)
+
+- if user taps on the down arrow on the right side next to the buyer's name, the [buyer's cancellations](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/9e8c62f3-846c-4698-b136-63d7e239f417/) will be shown extended
+    - arrow direction changes to up
+
+- user can return to Cancelled and Deleted Orders Page (Peruutetut tilaukset & Tilauksista poistetut tuotteet) by tapping on the back arrow
+
+
+### 7. [New Product Post Page (Uusi ilmoitus)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/243cde26-d28f-46b7-b481-f667efdf38c5/)
+
+- user fills the form for new product listing (category, image, title, description, is it organic, how product is priced, tax, price, unit measure, quantity, time limit for orders and at which events product is listed)
+
+- when user previews the new product listing, they get directed to Preview Page (Esikatselu)
+
+
+### 8. [Preview Page (Esikatselu)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/ef8c1313-3068-44f2-9e77-0b9386ae5429/)
+
+- user sees a preview of their new product listing
+
+- if user taps on the back arrow, they get directed back to New Product Post Page (Uusi ilmoitus) and make changes to the listing
+
+//- **new feature suggestion**: user can add another product (esim. Julkaise ja lisää toinen tuote)
+    - user gets directed back to New Product Post Page (Uusi ilmoitus)
+
+- user publishes the new product listing (Julkaise-nappi)
+    - user is [notified of success](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/ba5ce4d0-b28c-4172-9808-754a7cd4396c/) about success and prompted to add another product listing 
+    - if users opts for another product listing, they get directed back to New Product Post Page (Uusi ilmoitus)
+
+- **new feature suggestion**: user has an immediate option to publish the new product and add another after
+    - user taps on Publish and add another listing (Julkaise ja luo uusi ilmoitus -nappi)
+        - user is notified of success and gets directed back to New Product Post Page (Uusi ilmoitus)
+    - user taps on Publish (Julkaise-nappi)
+        - user is notified of success and gets directed to Products Page (Tuotteet)
+
+- client posts the new product listing/s to the server (POST, api/products/seller/:id)
+
+- new product listing/s is/are stored in a reducer (sellerProducts)
+
+
+### 9. [Products Page (Tuotteet)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/2a299c6e-f26e-42a0-97d5-a71e1069e0e8/)
+
+- client gets seller's **currently listed products** from the server (GET, api/products/seller/:id)
+    - option 1: information about **product sales** must be up to date
+        - can server push data to the client as soon as sales numbers change (Web Worker integration?)    
+        - can the changed data be stored automatically in a reducer (sellerProducts)
+            - if yes, client can listen to updates with useEffect hook
+    
+    - option 2: information about **product sales** is updated ie. every 3 minutes while user stays on Products Page (Tuotteet)
+        - client gets seller's **currently listed products** from the server (GET, api/products/seller/:id)     
+        - if there are changes, updated order numbers are stored in a reducer (sellerProducts)
+    
+    - option 3: **new feature suggestion**: user can tap on Update Order Numbers (esim. Päivitä tilausmäärät -nappi) to refresh the view 
+        - client gets seller's **currently listed products** from the server (GET, api/products/seller/:id)  
+        - if there are changes, updated order numbers are stored in a reducer (sellerProducts)
+
+- user can tap on a product to get more details 
+    - option 1: product listing expands to show the product listing description
+
+    - option 2: user gets directed to Product Description Page (Kuvaus)
+
+
+### 10. [Product Description Page (Kuvaus) or expanded product listing info](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/f59a2723-6350-4871-8c9c-a130ccd92c72/)
+
+- user views the listing and may wish to edit or delete it
+
+- user can tap on Edit Listing (Muokkaa ilmoitusta) to edit product description
+    - user gets directed to Edit Product Post Page (Muokkaa ilmoitusta)
+
+- user can tap on Delete Product (Poista tuote -nappi) to delete the listing 
+    - popup prompt appears asking to confirm or cancel
+        - user taps on Delete (Jatka / Poista)
+            - client deletes the product from the server (DELETE, api/products/seller/:id, productID)
+            - client deletes the product from the reducer's state (sellerProducts)
+            - user gets directed back to Products Page (Tuotteet)
+        - user taps on Cancel (Peruuta)
+            - option 1: user gets directed to Products Page (Tuotteet)
+            - option 2: user gets directed to Products Page (Tuotteet) where the product they were viewing is extended
+            - option 3: user gets directed back to Product Description Page (Kuvaus)
+
+
+### 11. [Edit Product Post Page (Muokkaa ilmoitusta)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/8d89aaa5-ab95-4d7e-a7b5-fc72d42ac6e2/)
+
+- user edits an existing product listing (image, title, description, tax, price, unit measure and quantity)
+
+- user selects Save Changes (Tallenna muutokset -nappi)
+    - client sends updated product object or changed data to the server (PUT or PATCH, api/products/seller/:id, productID)
+    - updated product object is stored in a reducer (sellerProducts)
+
+- option 1: user gets directed to Products Page (Tuotteet) where the product they were viewing is extended
+
+- option 2: user gets directed back to Product Description Page (Kuvaus) to view changes to the listing
+
+
+### 12. [Upcoming Pickups Page (Tulevat noudot)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/71165a78-35c8-4629-9c02-19b43f118147/)
+
+- client gets user's **current orders** from the server (GET, api/orders/seller/:id)
+    - option 1: information about **current orders** must be up to date
+        - can server push data to the client as soon as orders change (Web Worker integration?)
+        - can the changed data be stored automatically in a reducer (sellerOrders)
+            - if yes, client can listen to updates with useEffect hook
+    
+    - option 2: information about **current orders** is updated ie. every 3 minutes while user stays on Upcoming Pickups Page (Tulevat noudot)
+        - client gets seller's **current orders** from the server (GET, api/orders/seller/:id)
+        - if there are changes, updated orders are stored in a reducer (sellerOrders)
+    
+    - option 2: **new feature suggestion**: user can tap on Update Orders (esim. Päivitä tilaukset -nappi) to refresh the view 
+        - client gets seller's **current orders** from the server (GET, api/orders/seller/:id)
+        - if there are changes, updated orders are stored in a reducer (sellerOrders)
+
+
+### 13. [Own Public Profile Page (Oma julkinen profiili)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/63bbb74d-157d-462c-beb2-576f55a27e21/)
+
+- contains profile photo, company name, address, ZIP code, phone, email, company name, address, ZIP code, business ID, web page and about section
+
+- client fetches user object from a reducer (AuthedUser)
+
+- client fetches user's **current events** from a reducer (sellerEvents)
+    - if no events are returned, client gets user's **current events** from the server (GET, api/events/seller/:id) 
+        - if no events are returned form the server, user is prompted to add products
+        - if server returns user's events, client stores them in a reducer (sellerEvents)
+
+- if events are returned, they will be shown on the page
+
+- if user taps on an event, they get directed to Orders Page 2 (Tilaukset 2)
+
+- user can return to the previous page by tapping on the back arrow
