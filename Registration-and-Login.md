@@ -7,7 +7,7 @@
 
     - server fetches data from Facebook API (name, surname, email) and sends it to the client
 
-    - option 2: client fetches data from Facebook API (name, surname, email) with user's Facebook id
+  - option 2: client fetches data from Facebook API (name, surname, email) with user's Facebook id
 
 - user is asked to complete the registration form (phone, terms) before submitting
 
