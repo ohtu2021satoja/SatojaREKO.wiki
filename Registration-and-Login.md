@@ -1,9 +1,8 @@
-
 ### [1. User registration (Tarkista ja täytä tiedot)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/7c30dc8b-35f9-46e5-ae73-7205288861dd/)
 
 - user authorises registration with Facebook
 
-  - option 1: client sends user's Facebook id to the server (/api/register)
+  - option 1: client sends user's Facebook id to the server (GET, /api/register, "id")
 
     - server fetches data from Facebook API (name, surname, email) and sends it to the client
 
@@ -13,14 +12,14 @@
 
 - user submits the registration form 
 
-- client posts new user object to the server (POST, api/users)
+- client posts new user object to the server (POST, api/users, {user})
 
 
 ### [2. User login (Facebook kirjautuminen)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/ecb85224-1594-44ef-934a-4223c2b76e9b/)
 
 - user authorises login with Facebook
 
-- client sends user's Facebook id to the server (/api/login)
+- client sends user's Facebook id to the server (GET, /api/login, "id")
 
 - server returns user object to the client
 
