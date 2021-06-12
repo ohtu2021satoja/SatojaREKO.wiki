@@ -1,14 +1,15 @@
-### 0. [Welcome Page (Täällä taas!)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/9921b2e1-10fe-4eb9-8ff8-a62bb0112259/)
+### [0. Welcome Page (Täällä taas!)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/9921b2e1-10fe-4eb9-8ff8-a62bb0112259/)
 
-- this page is only shown to user, who has no markets assigned (new seller)
+- **suggestion**: this page is only shown to those users, who have no markets assigned (new seller)
 
 - includes a short welcoming message
 
-- prompts user to start selling by updating their profile and choosing the markets they want to sell in
-    - there is a link to Seller's Profile Page (Tuottajan profiili)
+- prompts user to start selling by choosing the markets they want to sell in
+
+  - there is a link to [Seller's Profile Page (Tuottajan profiili)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/b362c90a-cce0-4cf2-aa09-f3a270cdec31/)
 
 
-### 1. [Seller's Profile Page (Tuottajan profiili)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/b362c90a-cce0-4cf2-aa09-f3a270cdec31/)
+### [1. Seller's Profile Page (Tuottajan profiili)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/b362c90a-cce0-4cf2-aa09-f3a270cdec31/)
 
 - user can add a photo to their profile
     - should we offer an option to add a photo form Facebook?
@@ -31,7 +32,7 @@
 - **new feature suggestion**: user has an option to preview their [Public Profile Page (Julkinen Profiili)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/63bbb74d-157d-462c-beb2-576f55a27e21/)
 
 
-### 2. [Orders Page 1 (Tilaukset 1)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/81977181-6f57-4761-a834-4c1fab0bf2a3/)
+### [2. Orders Page 1 (Tilaukset 1)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/81977181-6f57-4761-a834-4c1fab0bf2a3/)
 
 - option 1: client fetches user's **current events** from a reducer (sellerEvents)
     - if no events are returned, client gets user's **current events** from the server (GET, api/events/seller/:id) 
@@ -58,7 +59,7 @@
 
 - option 2: client gets **current orders and buyers** from the server (??)
 
-A. [Products Tab (Tuotteet-välilehti)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/b6cc7f55-a9ec-40a0-87c0-60e8e50e8deb/)
+[A. Products Tab (Tuotteet-välilehti)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/b6cc7f55-a9ec-40a0-87c0-60e8e50e8deb/)
     - initially user can see which products have been ordered for the upcoming event and at what quantity
 
     - if user taps on one of the listed products, a list of buyers for that product will be shown (amount purchased, total price, name and order number)
@@ -66,7 +67,7 @@ A. [Products Tab (Tuotteet-välilehti)](https://xd.adobe.com/view/266f9915-de6e-
 
     - if user taps on the arrow icon on the right side of the buyer info, they get directed to [Buyers Tab (Tilaajat-välilehti)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/d34bd634-9d77-48f0-a28c-fee7fc72233f/) where the order details of the chosen buyer are shown extended
 
-B. [Buyers Tab (Tilaajat-välilehti)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/993b2557-2360-4d33-be2b-13402b4c4520/)
+[B. Buyers Tab (Tilaajat-välilehti)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/993b2557-2360-4d33-be2b-13402b4c4520/)
     - initially user can see a list of buyers who have ordered products to be delivered at the upcoming event 
     
     - if user taps on the down arrow on the right side next to the buyer's name, the buyer's order will be shown extended
@@ -77,7 +78,7 @@ B. [Buyers Tab (Tilaajat-välilehti)](https://xd.adobe.com/view/266f9915-de6e-42
 - user can return to Orders Page 1 (Tilaukset 1) by tapping on the back arrow
 
 
-### 4. [Order History Page 1 (Tilaushistoria 1)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/2e0dfd8d-b56f-44c7-83cb-3c8125be317a/)
+### [4. Order History Page 1 (Tilaushistoria 1)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/2e0dfd8d-b56f-44c7-83cb-3c8125be317a/)
 
 - option 1: user's **past events** are passed as props from Orders Page 1 (Tilaukset 1)
 
@@ -100,7 +101,7 @@ B. [Buyers Tab (Tilaajat-välilehti)](https://xd.adobe.com/view/266f9915-de6e-42
 - user can return to Order History Page 1 (Tilaushistoria 1) by tapping on the back arrow
 
 
-### 5. [Cancelled and Deleted Orders Page (Peruutetut tilaukset & Tilauksista poistetut tuotteet)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/093b754d-c6f4-47c3-84ef-f6875242dc0d/)
+### [5. Cancelled and Deleted Orders Page (Peruutetut tilaukset & Tilauksista poistetut tuotteet)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/093b754d-c6f4-47c3-84ef-f6875242dc0d/)
 
 - option 1: user's **past and present events** are passed as props from Orders Page 1 (Tilaukset 1)
 
@@ -112,7 +113,7 @@ B. [Buyers Tab (Tilaajat-välilehti)](https://xd.adobe.com/view/266f9915-de6e-42
     - user gets directed to Cancelled Orders Page (Peruutut Tilaukset)
 
 
-### 6. [Cancelled Orders Page (Peruutut Tilaukset)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/9c05081e-d089-4991-8a26-ff65c5a29150/)
+### [6. Cancelled Orders Page (Peruutut Tilaukset)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/9c05081e-d089-4991-8a26-ff65c5a29150/)
 
 - option 1: **buyers who have cancelled orders or products** posted by the user for the events are passed as props from Order History Page 1 (Tilaushistoria 1)
 
@@ -124,14 +125,14 @@ B. [Buyers Tab (Tilaajat-välilehti)](https://xd.adobe.com/view/266f9915-de6e-42
 - user can return to Cancelled and Deleted Orders Page (Peruutetut tilaukset & Tilauksista poistetut tuotteet) by tapping on the back arrow
 
 
-### 7. [New Product Post Page (Uusi ilmoitus)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/243cde26-d28f-46b7-b481-f667efdf38c5/)
+### [7. New Product Post Page (Uusi ilmoitus)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/243cde26-d28f-46b7-b481-f667efdf38c5/)
 
 - user fills the form for new product listing (category, image, title, description, is it organic, how product is priced, tax, price, unit measure, quantity, time limit for orders and at which events product is listed)
 
 - when user previews the new product listing, they get directed to Preview Page (Esikatselu)
 
 
-### 8. [Preview Page (Esikatselu)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/ef8c1313-3068-44f2-9e77-0b9386ae5429/)
+### [8. Preview Page (Esikatselu)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/ef8c1313-3068-44f2-9e77-0b9386ae5429/)
 
 - user sees a preview of their new product listing
 
@@ -155,7 +156,7 @@ B. [Buyers Tab (Tilaajat-välilehti)](https://xd.adobe.com/view/266f9915-de6e-42
 - new product listing/s is/are stored in a reducer (sellerProducts)
 
 
-### 9. [Products Page (Tuotteet)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/2a299c6e-f26e-42a0-97d5-a71e1069e0e8/)
+### [9. Products Page (Tuotteet)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/2a299c6e-f26e-42a0-97d5-a71e1069e0e8/)
 
 - client gets seller's **currently listed products** from the server (GET, api/products/seller/:id)
     - option 1: information about **product sales** must be up to date
@@ -177,7 +178,7 @@ B. [Buyers Tab (Tilaajat-välilehti)](https://xd.adobe.com/view/266f9915-de6e-42
     - option 2: user gets directed to Product Description Page (Kuvaus)
 
 
-### 10. [Product Description Page (Kuvaus) or expanded product listing info](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/f59a2723-6350-4871-8c9c-a130ccd92c72/)
+### [10. Product Description Page (Kuvaus) or expanded product listing info](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/f59a2723-6350-4871-8c9c-a130ccd92c72/)
 
 - user views the listing and may wish to edit or delete it
 
@@ -196,7 +197,7 @@ B. [Buyers Tab (Tilaajat-välilehti)](https://xd.adobe.com/view/266f9915-de6e-42
             - option 3: user gets directed back to Product Description Page (Kuvaus)
 
 
-### 11. [Edit Product Post Page (Muokkaa ilmoitusta)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/8d89aaa5-ab95-4d7e-a7b5-fc72d42ac6e2/)
+### [11. Edit Product Post Page (Muokkaa ilmoitusta)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/8d89aaa5-ab95-4d7e-a7b5-fc72d42ac6e2/)
 
 - user edits an existing product listing (image, title, description, tax, price, unit measure and quantity)
 
@@ -209,7 +210,7 @@ B. [Buyers Tab (Tilaajat-välilehti)](https://xd.adobe.com/view/266f9915-de6e-42
 - option 2: user gets directed back to Product Description Page (Kuvaus) to view changes to the listing
 
 
-### 12. [Upcoming Pickups Page (Tulevat noudot)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/71165a78-35c8-4629-9c02-19b43f118147/)
+### [12. Upcoming Pickups Page (Tulevat noudot)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/71165a78-35c8-4629-9c02-19b43f118147/)
 
 - client gets user's **current orders** from the server (GET, api/orders/seller/:id)
     - option 1: information about **current orders** must be up to date
@@ -226,7 +227,7 @@ B. [Buyers Tab (Tilaajat-välilehti)](https://xd.adobe.com/view/266f9915-de6e-42
         - if there are changes, updated orders are stored in a reducer (sellerOrders)
 
 
-### 13. [Own Public Profile Page (Oma julkinen profiili)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/63bbb74d-157d-462c-beb2-576f55a27e21/)
+### [13. Own Public Profile Page (Oma julkinen profiili)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/63bbb74d-157d-462c-beb2-576f55a27e21/)
 
 - contains profile photo, company name, address, ZIP code, phone, email, company name, address, ZIP code, business ID, web page and about section
 
