@@ -11,23 +11,23 @@
 
 ### [1. Seller's Profile Page (Tuottajan profiili)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/b362c90a-cce0-4cf2-aa09-f3a270cdec31/)
 
-- user can add a photo to their profile
-    - should we offer an option to add a photo form Facebook?
+- user can add a photo and update their info
 
-- user can update their info
+  - should we offer an option to add a photo form Facebook?
 
 - when user selects their first market to sell in, we ask for additional info (company name, address, ZIP code, municipality, business ID, web page and about section)
 
 - client stores updated user object in a reducer (AuthedUser)
-    - when that happens is still beeing looked at
-        - option 1: after value of form input changes
-        - option 2: when user navigates away from the Profile Page
-        - option 3: some time after a change has been made
 
-- client sends updated user object to the server (PUT or PATCH, /api/users/:id)
-    - when that happens is still beeing looked at
-        - option 1: when user navigates away from the Profile Page
-        - option 2: some time after a change has been made
+  - when that happens is still being looked at:
+
+    - option 1: after value of form input changes
+
+    - option 2: when user navigates away from the Profile Page
+
+    - option 3: some time after a change has been made
+
+- client sends updated user object to the server (PUT or PATCH, /api/users/:id, {user})
 
 - **new feature suggestion**: user has an option to preview their [Public Profile Page (Julkinen Profiili)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/63bbb74d-157d-462c-beb2-576f55a27e21/)
 
