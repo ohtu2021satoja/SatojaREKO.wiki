@@ -42,7 +42,7 @@ a. option: client gets user's **current orders** from the server (GET, api/order
 
 b. option: as above, but all user's orders (past and present, cancelled and deleted) are returned and stored in a reducer
 
-- orders are sorted by **current events** (ascending order)
+- if orders exist, they are sorted by **current events** (ascending order)
 
 - user can tap on an event to view current orders for that event
 
@@ -60,7 +60,7 @@ b. option: as above, but all user's orders (past and present, cancelled and dele
 
 a. option: client fetches user's **current orders** from a reducer (sellerOrders)
 
-  - if no orders are returned, client gets user's **current orders** from the server (GET, api/orders/seller/:id) and stores them in a reducer (sellerOrders)
+  - if no orders are returned, client gets user's **current orders** from the server (GET, api/orders/seller/:id) and stores them in a reducer
 
 b. option: user's **current orders** are passed as props from [Orders Page 1 (Tilaukset 1)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/81977181-6f57-4761-a834-4c1fab0bf2a3/) or [Producer's Public Profile Page (Tuottajan Julkinen Profiili)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/63bbb74d-157d-462c-beb2-576f55a27e21/)
 
@@ -68,7 +68,7 @@ c. option: client gets user's **current orders** from the server (GET, api/order
 
 1. [Products Tab (Tuotteet-välilehti)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/b6cc7f55-a9ec-40a0-87c0-60e8e50e8deb/)
 
-  - initially user can see which products have been ordered for the upcoming event and at what quantity
+  - user is shown, which products have been ordered for the upcoming event and at what quantity
 
   - user can tap on one of the listed products
 
@@ -84,7 +84,7 @@ c. option: client gets user's **current orders** from the server (GET, api/order
 
 2. [Buyers Tab (Tilaajat-välilehti)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/993b2557-2360-4d33-be2b-13402b4c4520/)
 
-  - initially user can see a list of buyers who have ordered products for the upcoming event 
+  - user is shown a list of buyers who have ordered products for the upcoming event 
     
   - user can tap on the down arrow icon on the right side of the buyer info
 
@@ -101,13 +101,15 @@ c. option: client gets user's **current orders** from the server (GET, api/order
 
 a. option: client fetches user's **past orders** from a reducer (sellerOrders)
 
-  - if no orders are returned, client gets user's **past orders** from the server (GET, api/orders/seller/:id) and stores them in a reducer (sellerOrders)
+  - if no orders are returned, client gets user's **past orders** from the server (GET, api/orders/seller/:id)
+
+    - if orders are returned, client stores them in a reducer
 
 b. option: user's **past orders** are passed as props from [Orders Page 1 (Tilaukset 1)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/81977181-6f57-4761-a834-4c1fab0bf2a3/) or [Producer's Public Profile Page (Tuottajan Julkinen Profiili)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/63bbb74d-157d-462c-beb2-576f55a27e21/)
 
-c. option: client gets seller's **past orders** from the server (GET, api/orders/seller/:id) and stores them in a reducer (sellerOrders)
+c. option: client gets seller's **past orders** from the server (GET, api/orders/seller/:id) and stores them in a reducer
 
-- if user has had orders in the past, they see a list of past events sorted by date (descending order)
+- if user has had orders in the past, they are shown a list of past events sorted by date (descending order)
 
   - user can tap on an event to view past orders for that event
 
@@ -118,13 +120,7 @@ c. option: client gets seller's **past orders** from the server (GET, api/orders
 
 ### 4. Order History Page 2 (Tilaushistoria 2) - akin to [Cancelled Orders Page (Peruutut tilaukset)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/9c05081e-d089-4991-8a26-ff65c5a29150/)
 
-a. option: client fetches user's **past orders** from a reducer (sellerOrders)
-
-  - if no orders are returned, client gets user's **past orders** from the server (GET, api/orders/seller/:id) and stores them in a reducer (sellerOrders)
-
-b. option: user's **past orders** are passed as props from Order History Page 1 (Tilaushistoria 1)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/2e0dfd8d-b56f-44c7-83cb-3c8125be317a/
-
-c. option: client gets seller's **past orders** from the server (GET, api/orders/seller/:id) and stores them in a reducer (sellerOrders)
+- user's **past orders** are passed as props from Order History Page 1 (Tilaushistoria 1)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/2e0dfd8d-b56f-44c7-83cb-3c8125be317a/
 
 - user can tap on the down arrow icon on the right side of the buyer info
  
@@ -137,29 +133,38 @@ c. option: client gets seller's **past orders** from the server (GET, api/orders
 
 ### [5. Cancelled and Deleted Orders Page (Peruutetut ja poistetut tilaukset](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/093b754d-c6f4-47c3-84ef-f6875242dc0d/)
 
-a. option: user's **past and present events** are passed as props from [Orders Page 1 (Tilaukset 1)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/81977181-6f57-4761-a834-4c1fab0bf2a3/)
+a. option: client fetches user's **cancelled and deleted orders** from a reducer (sellerOrders)
 
-b. option: client gets seller's **past and present events** from the server (GET, api/events/seller/:id)
+  - if no orders are returned, client gets user's **cancelled and deleted orders** from the server (GET, api/orders/seller/:id)
 
-c. option: client gets seller's **cancelled and deleted orders** for each event from the server (GET, api/orders/seller/:id) and stores them in a reducer (sellerOrders)
+    - if orders are returned, client stores them in a reducer
 
-- only the events that have cancelled or deleted orders will be shown and sorted by date (descending order)
+b. option: user's **cancelled and deleted orders** are passed as props from [Orders Page 1 (Tilaukset 1)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/81977181-6f57-4761-a834-4c1fab0bf2a3/)
 
-- user can tap on an event to view cancelled or deleted orders for that event
+c. option: client gets seller's **cancelled and deleted orders** from the server (GET, api/orders/seller/:id) and stores them in a reducer
 
-  - user gets directed to [Cancelled Orders Page (Peruutut Tilaukset)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/9c05081e-d089-4991-8a26-ff65c5a29150/)
+- if cancelled or deleted orders exist, they are shown a list of past events sorted by date (descending order)
+
+  - user can tap on an event to view cancelled or deleted orders for that event
+
+    - user gets directed to [Cancelled Orders Page (Peruutut Tilaukset)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/9c05081e-d089-4991-8a26-ff65c5a29150/)
+
+- if there are no cancelled or deleted orders, user is notified
 
 
 ### [6. Cancelled Orders Page (Peruutut Tilaukset)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/9c05081e-d089-4991-8a26-ff65c5a29150/)
 
-- option 1: **buyers who have cancelled orders or products** posted by the user for the events are passed as props from Order History Page 1 (Tilaushistoria 1)
+a. option: those buyers that have **cancelled orders or deleted products** posted by the user are passed as props from [Cancelled and Deleted Orders Page (Peruutetut ja poistetut tilaukset](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/093b754d-c6f4-47c3-84ef-f6875242dc0d/)
 
-- option 2: client gets **buyers who have cancelled orders or products** posted by the user for the events from the server (??)
+b. option 2: client gets those buyers that have **cancelled orders or deleted products** posted by the user from the server (GET, api/orders/seller/:id)
 
-- if user taps on the down arrow on the right side next to the buyer's name, the [buyer's cancellations](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/9e8c62f3-846c-4698-b136-63d7e239f417/) will be shown extended
-    - arrow direction changes to up
+- user can tap on the down arrow icon next to the buyer's name 
 
-- user can return to Cancelled and Deleted Orders Page (Peruutetut tilaukset & Tilauksista poistetut tuotteet) by tapping on the back arrow
+  - the [buyer's cancellations](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/9e8c62f3-846c-4698-b136-63d7e239f417/) will be shown extended
+
+  - icon changes to up arrow
+
+- user can return to [Cancelled and Deleted Orders Page (Peruutetut ja poistetut tilaukset](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/093b754d-c6f4-47c3-84ef-f6875242dc0d/) by tapping on the back arrow (top left)
 
 
 ### [7. New Product Post Page (Uusi ilmoitus)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/243cde26-d28f-46b7-b481-f667efdf38c5/)
