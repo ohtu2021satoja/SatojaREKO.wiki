@@ -118,7 +118,7 @@ c. option: client gets seller's **past orders** from the server (GET, api/orders
 - if there are no past orders, user is notified
 
 
-### 4. Order History Page 2 (Tilaushistoria 2) - akin to [Cancelled Orders Page (Peruutut tilaukset)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/9c05081e-d089-4991-8a26-ff65c5a29150/)
+### 5. Order History Page 2 (Tilaushistoria 2) - akin to [Cancelled Orders Page (Peruutut tilaukset)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/9c05081e-d089-4991-8a26-ff65c5a29150/)
 
 - user's **past orders** are passed as props from Order History Page 1 (Tilaushistoria 1)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/2e0dfd8d-b56f-44c7-83cb-3c8125be317a/
 
@@ -131,7 +131,7 @@ c. option: client gets seller's **past orders** from the server (GET, api/orders
 - user can return to [Order History Page 1 (Tilaushistoria 1)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/2e0dfd8d-b56f-44c7-83cb-3c8125be317a/)) by tapping on the back arrow icon (top left)
 
 
-### [5. Cancelled and Deleted Orders Page (Peruutetut ja poistetut tilaukset](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/093b754d-c6f4-47c3-84ef-f6875242dc0d/)
+### [6. Cancelled and Deleted Orders Page (Peruutetut ja poistetut tilaukset](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/093b754d-c6f4-47c3-84ef-f6875242dc0d/)
 
 a. option: client fetches user's **cancelled and deleted orders** from a reducer (sellerOrders)
 
@@ -152,7 +152,7 @@ c. option: client gets seller's **cancelled and deleted orders** from the server
 - if there are no cancelled or deleted orders, user is notified
 
 
-### [6. Cancelled Orders Page (Peruutut Tilaukset)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/9c05081e-d089-4991-8a26-ff65c5a29150/)
+### [7. Cancelled Orders Page (Peruutut Tilaukset)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/9c05081e-d089-4991-8a26-ff65c5a29150/)
 
 a. option: those buyers that have **cancelled orders or deleted products** posted by the user are passed as props from [Cancelled and Deleted Orders Page (Peruutetut ja poistetut tilaukset](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/093b754d-c6f4-47c3-84ef-f6875242dc0d/)
 
@@ -164,63 +164,94 @@ b. option 2: client gets those buyers that have **cancelled orders or deleted pr
 
   - icon changes to up arrow
 
-- user can return to [Cancelled and Deleted Orders Page (Peruutetut ja poistetut tilaukset](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/093b754d-c6f4-47c3-84ef-f6875242dc0d/) by tapping on the back arrow (top left)
+- user can return to [Cancelled and Deleted Orders Page (Peruutetut ja poistetut tilaukset](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/093b754d-c6f4-47c3-84ef-f6875242dc0d/) by tapping on the back arrow icon (top left)
 
 
-### [7. New Product Post Page (Uusi ilmoitus)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/243cde26-d28f-46b7-b481-f667efdf38c5/)
+### [8. New Product Post Page (Uusi ilmoitus)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/243cde26-d28f-46b7-b481-f667efdf38c5/)
 
 - user fills the form for new product listing (category, image, title, description, is it organic, how product is priced, tax, price, unit measure, quantity, time limit for orders and at which events product is listed)
 
-- when user previews the new product listing, they get directed to Preview Page (Esikatselu)
+- user can tap on Preview (Esikatselu-nappi) to preview the new product listing
+
+  - user gets directed to [Preview Page (Esikatselu)]((https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/ef8c1313-3068-44f2-9e77-0b9386ae5429/))
+
+    - the Preview Page has more than one version depending on the product category
 
 
-### [8. Preview Page (Esikatselu)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/ef8c1313-3068-44f2-9e77-0b9386ae5429/)
+### [9. Preview Page (Esikatselu)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/ef8c1313-3068-44f2-9e77-0b9386ae5429/)
 
-- user sees a preview of their new product listing
+- user is shown a preview of their new product listing
+ 
+    - the preview may look different depending on the product category
 
-- if user taps on the back arrow, they get directed back to New Product Post Page (Uusi ilmoitus) and make changes to the listing
+- user can tap on the back arrow icon
 
-//- **new feature suggestion**: user can add another product (esim. Julkaise ja lisää toinen tuote)
-    - user gets directed back to New Product Post Page (Uusi ilmoitus)
+  - user gets directed back to [New Product Post Page (Uusi ilmoitus)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/243cde26-d28f-46b7-b481-f667efdf38c5/) and make changes to the listing
 
-- user publishes the new product listing (Julkaise-nappi)
-    - user is [notified of success](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/ba5ce4d0-b28c-4172-9808-754a7cd4396c/) about success and prompted to add another product listing 
-    - if users opts for another product listing, they get directed back to New Product Post Page (Uusi ilmoitus)
+- user can tap on Publish (Julkaise-nappi) to publish the new product listing without changes 
+ 
+  - user is [notified of success](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/ba5ce4d0-b28c-4172-9808-754a7cd4396c/) and prompted to add another product listing
 
-- **new feature suggestion**: user has an immediate option to publish the new product and add another after
-    - user taps on Publish and add another listing (Julkaise ja luo uusi ilmoitus -nappi)
-        - user is notified of success and gets directed back to New Product Post Page (Uusi ilmoitus)
-    - user taps on Publish (Julkaise-nappi)
-        - user is notified of success and gets directed to Products Page (Tuotteet)
+  - if users opts for New Product Listing (Luo uusi ilmoitus)
 
-- client posts the new product listing/s to the server (POST, api/products/seller/:id)
+    a. option: client stores the new product in a local state (products: [{product a}])
 
-- new product listing/s is/are stored in a reducer (sellerProducts)
+    b. option: client posts the new product object to the server (POST, /api/products/seller:id, {product}) and stores it in a reducer (sellerProducts)
+
+     - user gets directed back to [New Product Post Page (Uusi ilmoitus)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/243cde26-d28f-46b7-b481-f667efdf38c5/)
+
+  - if user doesn't want to add more products
+
+    a. option: client stores the local product list in a reducer (sellerProducts)
+
+    b. the product has already been posted and stored
+
+- **feature change suggestion**: user has an immediate option to publish the new product and add another
+
+  - user taps on Publish and Add Another Listing (Julkaise ja luo uusi ilmoitus -nappi)
+
+    - client stores the new product in a local state (products: [{product a}])
+
+    - user is notified of success and gets directed back to [New Product Post Page (Uusi ilmoitus)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/243cde26-d28f-46b7-b481-f667efdf38c5/)
+
+  - user taps on Publish (Julkaise-nappi)
+
+    - client posts the new product listing/s to the server (POST, api/products/seller/:id, [{product a, product, b}]) and stores them in a reducer (sellerProducts)
+
+    - user is notified of success and gets directed to Products Page (Tuotteet)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/2a299c6e-f26e-42a0-97d5-a71e1069e0e8/)
 
 
-### [9. Products Page (Tuotteet)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/2a299c6e-f26e-42a0-97d5-a71e1069e0e8/)
+### [10. Products Page (Tuotteet)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/2a299c6e-f26e-42a0-97d5-a71e1069e0e8/)
 
 - client gets seller's **currently listed products** from the server (GET, api/products/seller/:id)
-    - option 1: information about **product sales** must be up to date
-        - can server push data to the client as soon as sales numbers change (Web Worker integration?)    
-        - can the changed data be stored automatically in a reducer (sellerProducts)
-            - if yes, client can listen to updates with useEffect hook
-    
-    - option 2: information about **product sales** is updated ie. every 3 minutes while user stays on Products Page (Tuotteet)
-        - client gets seller's **currently listed products** from the server (GET, api/products/seller/:id)     
-        - if there are changes, updated order numbers are stored in a reducer (sellerProducts)
-    
-    - option 3: **new feature suggestion**: user can tap on Update Order Numbers (esim. Päivitä tilausmäärät -nappi) to refresh the view 
-        - client gets seller's **currently listed products** from the server (GET, api/products/seller/:id)  
-        - if there are changes, updated order numbers are stored in a reducer (sellerProducts)
 
+  a. option: information about **product sales** must be up to date
+
+    - **question:** can server push data to the client as soon as sales numbers change? (Web Socket integration)   
+ 
+      - **question:** can the changed data be stored automatically in a reducer? (sellerProducts)
+
+        - if yes, client can listen to updates with useEffect hook
+    
+  b. option: client sends a request to get **currently listed products** from the server (GET, api/products/seller/:id) ie. every 3 minutes while user stays on the page    
+    
+    - if order numbers have changed, client updates the store (sellerProducts)
+    
+  c. option: **new feature suggestion**: user can tap on Update Order Numbers (esim. Päivitä tilausmäärät -nappi) to refresh the view 
+
+    - client gets seller's **currently listed products** from the server 
+
+       - if order numbers have changed, client updates the store (sellerProducts)
+
+     
 - user can tap on a product to get more details 
-    - option 1: product listing expands to show the product listing description
+ 
+  -a. option :product listing expands to show the product listing dd
 
-    - option 2: user gets directed to Product Description Page (Kuvaus)
+ - option 2: user gets directed to Product Description Page (Kuvaus)
 
 
-### [10. Product Description Page (Kuvaus) or expanded product listing info](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/f59a2723-6350-4871-8c9c-a130ccd92c72/)
+### [11. Product Description Page (Kuvaus) or expanded product listing info](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/f59a2723-6350-4871-8c9c-a130ccd92c72/)
 
 - user views the listing and may wish to edit or delete it
 
@@ -239,7 +270,7 @@ b. option 2: client gets those buyers that have **cancelled orders or deleted pr
             - option 3: user gets directed back to Product Description Page (Kuvaus)
 
 
-### [11. Edit Product Post Page (Muokkaa ilmoitusta)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/8d89aaa5-ab95-4d7e-a7b5-fc72d42ac6e2/)
+### [12. Edit Product Post Page (Muokkaa ilmoitusta)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/8d89aaa5-ab95-4d7e-a7b5-fc72d42ac6e2/)
 
 - user edits an existing product listing (image, title, description, tax, price, unit measure and quantity)
 
@@ -252,7 +283,7 @@ b. option 2: client gets those buyers that have **cancelled orders or deleted pr
 - option 2: user gets directed back to Product Description Page (Kuvaus) to view changes to the listing
 
 
-### [12. Upcoming Pickups Page (Tulevat noudot)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/71165a78-35c8-4629-9c02-19b43f118147/)
+### [13. Upcoming Pickups Page (Tulevat noudot)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/71165a78-35c8-4629-9c02-19b43f118147/)
 
 - client gets user's **current orders** from the server (GET, api/orders/seller/:id)
     - option 1: information about **current orders** must be up to date
@@ -269,7 +300,7 @@ b. option 2: client gets those buyers that have **cancelled orders or deleted pr
         - if there are changes, updated orders are stored in a reducer (sellerOrders)
 
 
-### [13. Own Public Profile Page (Oma julkinen profiili)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/63bbb74d-157d-462c-beb2-576f55a27e21/)
+### [14. Own Public Profile Page (Oma julkinen profiili)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/63bbb74d-157d-462c-beb2-576f55a27e21/)
 
 - contains profile photo, company name, address, ZIP code, phone, email, company name, address, ZIP code, business ID, web page and about section
 
