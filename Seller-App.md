@@ -154,7 +154,7 @@ c. option: client gets seller's **cancelled and deleted orders** from the server
 
 ### [7. Cancelled Orders Page (Peruutut Tilaukset)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/9c05081e-d089-4991-8a26-ff65c5a29150/)
 
-a. option: those buyers that have **cancelled orders or deleted products** posted by the user are passed as props from [Cancelled and Deleted Orders Page (Peruutetut ja poistetut tilaukset](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/093b754d-c6f4-47c3-84ef-f6875242dc0d/)
+a. option: those buyers that have **cancelled orders or deleted products** posted by the user are passed as props from [Cancelled and Deleted Orders Page (Peruutetut ja poistetut tilaukset)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/093b754d-c6f4-47c3-84ef-f6875242dc0d/)
 
 b. option 2: client gets those buyers that have **cancelled orders or deleted products** posted by the user from the server (GET, api/orders/seller/:id)
 
@@ -243,31 +243,54 @@ b. option 2: client gets those buyers that have **cancelled orders or deleted pr
 
        - if order numbers have changed, client updates the store (sellerProducts)
 
-     
+         - user is notified about new sales
+
+       - if numbers haven't changed, user is notified
+
 - user can tap on a product to get more details 
  
-  -a. option :product listing expands to show the product listing dd
+  a. option: product listing expands to show the product listing details - akin to [Product Description Page (Kuvaus)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/f59a2723-6350-4871-8c9c-a130ccd92c72/)
 
- - option 2: user gets directed to Product Description Page (Kuvaus)
+  b. option: user gets directed to [Product Description Page (Kuvaus)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/f59a2723-6350-4871-8c9c-a130ccd92c72/)
 
 
 ### [11. Product Description Page (Kuvaus) or expanded product listing info](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/f59a2723-6350-4871-8c9c-a130ccd92c72/)
 
-- user views the listing and may wish to edit or delete it
+- user can view the listing and may wish to edit or delete it
 
 - user can tap on Edit Listing (Muokkaa ilmoitusta) to edit product description
-    - user gets directed to Edit Product Post Page (Muokkaa ilmoitusta)
 
-- user can tap on Delete Product (Poista tuote -nappi) to delete the listing 
-    - popup prompt appears asking to confirm or cancel
-        - user taps on Delete (Jatka / Poista)
-            - client deletes the product from the server (DELETE, api/products/seller/:id, productID)
-            - client deletes the product from the reducer's state (sellerProducts)
-            - user gets directed back to Products Page (Tuotteet)
-        - user taps on Cancel (Peruuta)
-            - option 1: user gets directed to Products Page (Tuotteet)
-            - option 2: user gets directed to Products Page (Tuotteet) where the product they were viewing is extended
-            - option 3: user gets directed back to Product Description Page (Kuvaus)
+    - user gets directed to [Edit Product Post Page (Muokkaa ilmoitusta)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/8d89aaa5-ab95-4d7e-a7b5-fc72d42ac6e2/)
+
+- user can tap on Delete Product (Poista tuote -nappi) to delete the listing
+ 
+  - pop-up prompt appears asking to confirm or cancel
+
+    - user can tap on Delete (Jatka / Poista)
+
+      - client deletes the product from the server (DELETE, api/products/seller/:id, "productID")
+
+      - client updates reducer's state (sellerProducts)
+
+      - user gets directed back to [Products Page (Tuotteet)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/2a299c6e-f26e-42a0-97d5-a71e1069e0e8/)
+
+    - user can tap on Cancel (Peruuta)
+
+      a. option: user gets directed to [Products Page (Tuotteet)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/2a299c6e-f26e-42a0-97d5-a71e1069e0e8/) where the product they were viewing is extended
+
+      b. option: user gets directed to [Products Page (Tuotteet)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/2a299c6e-f26e-42a0-97d5-a71e1069e0e8/)
+
+      c. option: user stays at the page of the product they decided not to delete  
+
+- user can switch events at which the product is listed
+
+  - if changes are detected, client uses local state for updating the product object
+
+      - client sends updated product object to the server (PUT, /api/products/seller/:id, {product}) and updates reducer's state (sellerProducts)
+
+        a. option: when user navigates away from the page
+
+        b. option: some time after a change has been made
 
 
 ### [12. Edit Product Post Page (Muokkaa ilmoitusta)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/8d89aaa5-ab95-4d7e-a7b5-fc72d42ac6e2/)
