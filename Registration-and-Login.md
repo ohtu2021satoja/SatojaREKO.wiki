@@ -45,13 +45,13 @@
 
 ### [4. Home Page (Etusivu)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/)
 
-- **new feature suggestion**: if user taps on "Ostan lähiruokaa" on their first visit, they get directed to Buyer's Welcome Page -akin to [Seller's Welcome Page (Täällä taas!)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/9921b2e1-10fe-4eb9-8ff8-a62bb0112259/)
+- **new feature suggestion**: if user taps on "Ostan lähiruokaa" on their first visit, they get directed to Buyer's Welcome Page -akin to [Producer's Welcome Page (Täällä taas!)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/9921b2e1-10fe-4eb9-8ff8-a62bb0112259/)
 
   - for this, login counter needs to be added to user object
 
 - if user taps on "Ostan lähiruokaa", they get directed to [Map Page (Kartta)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/67a0fe65-7bc9-481c-aa51-929bec912d69/)
 
-- if user taps on "Myyn lähiruokaa", but has no markets assigned, they get directed to [Seller's Welcome Page (Täällä taas!)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/9921b2e1-10fe-4eb9-8ff8-a62bb0112259/)
+- if user taps on "Myyn lähiruokaa", but has no markets assigned, they get directed to [Producer's Welcome Page (Täällä taas!)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/9921b2e1-10fe-4eb9-8ff8-a62bb0112259/)
 
 - if user taps on "Myyn lähiruokaa" and has markets assigned, they get directed to [Orders Page 1 (Tilaukset 1)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/81977181-6f57-4761-a834-4c1fab0bf2a3/)
 
