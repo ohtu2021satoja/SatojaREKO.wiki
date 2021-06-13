@@ -164,7 +164,7 @@ b. option 2: client gets those buyers that have **cancelled orders or deleted pr
 
   - icon changes to up arrow
 
-- user can return to [Cancelled and Deleted Orders Page (Peruutetut ja poistetut tilaukset](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/093b754d-c6f4-47c3-84ef-f6875242dc0d/) by tapping on the back arrow icon (top left)
+- user can return to [Cancelled and Deleted Orders Page (Peruutetut ja poistetut tilaukset)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/093b754d-c6f4-47c3-84ef-f6875242dc0d/) by tapping on the back arrow icon (top left)
 
 
 ### [8. New Product Post Page (Uusi ilmoitus)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/243cde26-d28f-46b7-b481-f667efdf38c5/)
@@ -218,7 +218,7 @@ b. option 2: client gets those buyers that have **cancelled orders or deleted pr
 
     - client posts the new product listing/s to the server (POST, api/products/seller/:id, [{product a, product, b}]) and stores them in a reducer (sellerProducts)
 
-    - user is notified of success and gets directed to Products Page (Tuotteet)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/2a299c6e-f26e-42a0-97d5-a71e1069e0e8/)
+    - user is notified of success and gets directed to [Products Page (Tuotteet)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/2a299c6e-f26e-42a0-97d5-a71e1069e0e8/)
 
 
 ### [10. Products Page (Tuotteet)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/2a299c6e-f26e-42a0-97d5-a71e1069e0e8/)
