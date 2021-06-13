@@ -21,23 +21,26 @@
 
   - when that happens is still being looked at:
 
-    - option 1: after value of form input changes
+    1. option 1: after value of form input changes
 
-    - option 2: when user navigates away from the Profile Page
+    2. option 2: when user navigates away from the Profile Page
 
-    - option 3: some time after a change has been made
+    3. option 3: some time after a change has been made
 
 - client sends updated user object to the server (PUT, /api/users/:id, {user})
 
-- **new feature suggestion**: user has an option to preview their [Producer's Public Profile Page (Tuottajan Julkinen Profiili)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/63bbb74d-157d-462c-beb2-576f55a27e21/)
+- **new feature suggestion**: user has an option to preview their own [Producer's Public Profile Page (Tuottajan Julkinen Profiili)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/63bbb74d-157d-462c-beb2-576f55a27e21/)
 
 
 ### [2. Orders Page 1 (Tilaukset 1)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/81977181-6f57-4761-a834-4c1fab0bf2a3/)
 
 - option 1: client fetches user's **current events** from a reducer (sellerEvents)
-    - if no events are returned, client gets user's **current events** from the server (GET, api/events/seller/:id) 
-        - if no events are returned form the server, user is prompted to add products
-        - if server returns user's events, client stores them in a reducer (sellerEvents)
+
+  - if no events are returned, client gets user's **current events** from the server (GET, api/events/seller/:id) 
+
+    - if no events are returned form the server, user is prompted to add products
+
+    - if server returns events, client stores them in a reducer (sellerEvents)
 
 - option 2: as above, but all user's events (past and present) are returned and stored in a reducer (sellerEvents)
 
