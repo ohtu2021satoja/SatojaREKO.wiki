@@ -120,7 +120,7 @@ c. option: client gets seller's **past orders** from the server (GET, api/orders
 
 ### 5. Order History Page 2 (Tilaushistoria 2) - akin to [Cancelled Orders Page (Peruutut tilaukset)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/9c05081e-d089-4991-8a26-ff65c5a29150/)
 
-- user's **past orders** are passed as props from Order History Page 1 (Tilaushistoria 1)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/2e0dfd8d-b56f-44c7-83cb-3c8125be317a/
+- user's **past orders** are passed as props from [Order History Page 1 (Tilaushistoria 1)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/2e0dfd8d-b56f-44c7-83cb-3c8125be317a/)
 
 - user can tap on the down arrow icon on the right side of the buyer info
  
