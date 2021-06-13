@@ -337,9 +337,9 @@ b. option: user gets directed back to [Product Description Page (Kuvaus)](https:
 
 - producer can preview their own public profile
 
-- contains profile photo, company name, address, ZIP code, phone, email, company name, address, ZIP code, business ID, web page and about section
-
 - client fetches user object from a reducer (AuthedUser)
+
+- contains profile photo, company name, address, ZIP code, phone, email, company name, address, ZIP code, business ID, web page and about section
 
 a. option: client gets user's **current orders** from the server (GET, /api/orders/seller/:id) 
 
@@ -353,4 +353,4 @@ b. option: as above, but all user's orders (past and present, cancelled and dele
 
 - user can tap on an event to view current orders for that event
 
-  - user gets directed to [Orders Page 1 (Tilaukset 1)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/81977181-6f57-4761-a834-4c1fab0bf2a3/)
+  - user gets directed to Orders Page 2 (Tilaukset 2)
