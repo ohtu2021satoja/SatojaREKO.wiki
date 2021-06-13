@@ -21,11 +21,11 @@
 
   - when that happens is still being looked at:
 
-    1. option 1: after value of form input changes
+    a. option: after value of form input changes
 
-    2. option 2: when user navigates away from the Profile Page
+    b. option: when user navigates away from the Profile Page
 
-    3. option 3: some time after a change has been made
+    c. option: some time after a change has been made
 
 - client sends updated user object to the server (PUT, /api/users/:id, {user})
 
@@ -34,7 +34,7 @@
 
 ### [2. Orders Page 1 (Tilaukset 1)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/81977181-6f57-4761-a834-4c1fab0bf2a3/)
 
-a. option 1: client fetches user's **current events** from a reducer (sellerEvents)
+a. option: client fetches user's **current events** from a reducer (sellerEvents)
 
   - if no events are returned, client gets user's **current events** from the server (GET, api/events/seller/:id) 
 
@@ -42,25 +42,27 @@ a. option 1: client fetches user's **current events** from a reducer (sellerEven
 
     - if server returns events, client stores them in a reducer (sellerEvents)
 
-b. option 2: as above, but all user's events (past and present) are returned and stored in a reducer (sellerEvents)
+b. option: as above, but all user's events (past and present) are returned and stored in a reducer (sellerEvents)
 
 - **current events** are sorted by date (ascending order)
 
 - user can tap on an event to view current orders for that event
-    - user gets directed to Orders Page 2 (Tilaukset 2)
+
+  - user gets directed to Orders Page 2 (Tilaukset 2)
 
 - user can tap on Order History (Tilaushistoria-nappi) to view past orders
-    - user gets directed to Order History Page (Tilaushistoria)
 
-- user can tap on Cancelled and Deleted Orders (Peruutetut tilaukset & Tilauksista poistetut tuotteet -nappi)
-    - user gets directed to Cancelled and Deleted Orders Page (Peruutetut tilaukset & Tilauksista poistetut tuotteet)
+  - user gets directed to [Order History Page 1 (Tilaushistoria 1)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/2e0dfd8d-b56f-44c7-83cb-3c8125be317a/)
+
+- user can tap on Cancelled and Deleted Orders (Peruutetut tilaukset & tilauksista poistetut tuotteet -linkki)
+    - user gets directed to [Cancelled and Deleted Orders Page (Peruutetut ja poistetut tilaukset](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/093b754d-c6f4-47c3-84ef-f6875242dc0d/)
 
 
 ### 3. Orders Page 2 (Tilaukset 2)
 
-- option 1: user's **current orders and buyers** for the events are passed as props from Orders Page 1 (Tilaukset 1) or Own Public Profile Page (Oma julkinen profiili)
+a. option: user's **current orders and buyers** for the events are passed as props from [Orders Page 1 (Tilaukset 1)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/81977181-6f57-4761-a834-4c1fab0bf2a3/) or user's [Producer's Public Profile Page (Tuottajan Julkinen Profiili)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/63bbb74d-157d-462c-beb2-576f55a27e21/)
 
-- option 2: client gets **current orders and buyers** from the server (??)
+b. option: client gets **current orders and buyers** from the server (??)
 
 [A. Products Tab (Tuotteet-välilehti)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/b6cc7f55-a9ec-40a0-87c0-60e8e50e8deb/)
     - initially user can see which products have been ordered for the upcoming event and at what quantity
@@ -104,7 +106,7 @@ b. option 2: as above, but all user's events (past and present) are returned and
 - user can return to Order History Page 1 (Tilaushistoria 1) by tapping on the back arrow
 
 
-### [5. Cancelled and Deleted Orders Page (Peruutetut tilaukset & Tilauksista poistetut tuotteet)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/093b754d-c6f4-47c3-84ef-f6875242dc0d/)
+### [5. Cancelled and Deleted Orders Page (Peruutetut ja poistetut tilaukset](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/093b754d-c6f4-47c3-84ef-f6875242dc0d/)
 
 - option 1: user's **past and present events** are passed as props from Orders Page 1 (Tilaukset 1)
 
