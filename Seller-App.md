@@ -13,7 +13,7 @@
 
 - user can add a photo and update their info
 
-  - should we offer an option to add a photo from Facebook?
+  - **question:** should we offer an option to add a photo from Facebook?
 
 - when user selects their first market to sell in, we ask for additional info (company name, address, ZIP code, municipality, business ID, web site url and about section)
 
@@ -34,17 +34,15 @@
 
 ### [2. Orders Page 1 (Tilaukset 1)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/81977181-6f57-4761-a834-4c1fab0bf2a3/)
 
-a. option: client fetches user's **current events** from a reducer (sellerEvents)
+a. option: client gets user's **current orders** from the server (GET, api/orders/seller/:id) 
 
-  - if no events are returned, client gets user's **current events** from the server (GET, api/events/seller/:id) 
+  - if no orders are returned form the server, user is prompted to add products
 
-    - if no events are returned form the server, user is prompted to add products
+  - if server returns orders, client stores them in a reducer (sellerOrders)
 
-    - if server returns events, client stores them in a reducer (sellerEvents)
+b. option: as above, but all user's orders (past and present, cancelled and deleted) are returned and stored in a reducer
 
-b. option: as above, but all user's events (past and present) are returned and stored in a reducer (sellerEvents)
-
-- **current events** are sorted by date (ascending order)
+- orders are sorted by **current events** (ascending order)
 
 - user can tap on an event to view current orders for that event
 
@@ -60,63 +58,96 @@ b. option: as above, but all user's events (past and present) are returned and s
 
 ### 3. Orders Page 2 (Tilaukset 2)
 
-a. option: user's **current orders and buyers** for the events are passed as props from [Orders Page 1 (Tilaukset 1)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/81977181-6f57-4761-a834-4c1fab0bf2a3/) or user's [Producer's Public Profile Page (Tuottajan Julkinen Profiili)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/63bbb74d-157d-462c-beb2-576f55a27e21/)
+a. option: client fetches user's **current orders** from a reducer (sellerOrders)
 
-b. option: client gets **current orders and buyers** from the server (??)
+  - if no orders are returned, client gets user's **current orders** from the server (GET, api/orders/seller/:id) and stores them in a reducer (sellerOrders)
+
+b. option: user's **current orders** are passed as props from [Orders Page 1 (Tilaukset 1)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/81977181-6f57-4761-a834-4c1fab0bf2a3/) or [Producer's Public Profile Page (Tuottajan Julkinen Profiili)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/63bbb74d-157d-462c-beb2-576f55a27e21/)
+
+c. option: client gets user's **current orders** from the server (GET, api/orders/seller/:id) and stores them in a reducer
 
 1. [Products Tab (Tuotteet-välilehti)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/b6cc7f55-a9ec-40a0-87c0-60e8e50e8deb/)
 
-    - initially user can see which products have been ordered for the upcoming event and at what quantity
+  - initially user can see which products have been ordered for the upcoming event and at what quantity
 
-    - if user taps on one of the listed products, a list of buyers for that product will be shown (amount purchased, total price, name and order number)
-        - should there be a down arrow indiating that product info can be extended?
+  - user can tap on one of the listed products
 
-    - if user taps on the arrow icon on the right side of the buyer info, they get directed to [Buyers Tab (Tilaajat-välilehti)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/d34bd634-9d77-48f0-a28c-fee7fc72233f/) where the order details of the chosen buyer are shown extended
+    - a list of buyers for that product will be shown (amount purchased, total price, name and order number)
+
+    - **question:** should there be a down arrow icon indicating that product info can be extended?
+
+  - user can tap on the right arrow icon on the right side of the buyer info
+
+    -view changes to [Buyers Tab (Tilaajat-välilehti)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/d34bd634-9d77-48f0-a28c-fee7fc72233f/)
+
+    - the order details of the chosen buyer are shown extended
 
 2. [Buyers Tab (Tilaajat-välilehti)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/993b2557-2360-4d33-be2b-13402b4c4520/)
-    - initially user can see a list of buyers who have ordered products to be delivered at the upcoming event 
+
+  - initially user can see a list of buyers who have ordered products for the upcoming event 
     
-    - if user taps on the down arrow on the right side next to the buyer's name, the buyer's order will be shown extended
-        - arrow direction changes to up
+  - user can tap on the down arrow icon on the right side of the buyer info
 
-    - user has a option to delete the buyer's order
+    - the buyer's order will be shown extended
 
-- user can return to Orders Page 1 (Tilaukset 1) by tapping on the back arrow
+    - icon changes to up arrow
+
+  - user has a option to delete the buyer's order
+
+  - user can return to [Orders Page 1 (Tilaukset 1)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/81977181-6f57-4761-a834-4c1fab0bf2a3/) by tapping on the back arrow icon (top left)
 
 
 ### [4. Order History Page 1 (Tilaushistoria 1)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/2e0dfd8d-b56f-44c7-83cb-3c8125be317a/)
 
-- option 1: user's **past events** are passed as props from Orders Page 1 (Tilaukset 1)
+a. option: client fetches user's **past orders** from a reducer (sellerOrders)
 
-- option 2: client gets seller's **past events** from the server (GET, api/events/seller/:id)
+  - if no orders are returned, client gets user's **past orders** from the server (GET, api/orders/seller/:id) and stores them in a reducer (sellerOrders)
 
-- **past events** are sorted by date (descending order)
+b. option: user's **past orders** are passed as props from [Orders Page 1 (Tilaukset 1)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/81977181-6f57-4761-a834-4c1fab0bf2a3/) or [Producer's Public Profile Page (Tuottajan Julkinen Profiili)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/63bbb74d-157d-462c-beb2-576f55a27e21/)
 
-- user can tap on an event to view past orders for that event
+c. option: client gets seller's **past orders** from the server (GET, api/orders/seller/:id) and stores them in a reducer (sellerOrders)
+
+- if user has had orders in the past, they see a list of past events sorted by date (descending order)
+
+  - user can tap on an event to view past orders for that event
+
     - user gets directed to Order History Page 2 (Tilaushistoria 2)
+
+- if there are no past orders, user is notified
 
 
 ### 4. Order History Page 2 (Tilaushistoria 2) - akin to [Cancelled Orders Page (Peruutut tilaukset)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/9c05081e-d089-4991-8a26-ff65c5a29150/)
 
-- option 1: **buyers and their orders** from the user for the past events are passed as props from Order History Page 1 (Tilaushistoria 1)
+a. option: client fetches user's **past orders** from a reducer (sellerOrders)
 
-- option 2: client gets **buyers and their orders** from the server (??)
+  - if no orders are returned, client gets user's **past orders** from the server (GET, api/orders/seller/:id) and stores them in a reducer (sellerOrders)
 
-- user can view what each buyer has ordered by tapping on the buyer's name 
+b. option: user's **past orders** are passed as props from Order History Page 1 (Tilaushistoria 1)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/2e0dfd8d-b56f-44c7-83cb-3c8125be317a/
 
-- user can return to Order History Page 1 (Tilaushistoria 1) by tapping on the back arrow
+c. option: client gets seller's **past orders** from the server (GET, api/orders/seller/:id) and stores them in a reducer (sellerOrders)
+
+- user can tap on the down arrow icon on the right side of the buyer info
+ 
+ - the buyer's old order will be shown extended
+
+ - icon changes to up arrow
+
+- user can return to [Order History Page 1 (Tilaushistoria 1)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/2e0dfd8d-b56f-44c7-83cb-3c8125be317a/)) by tapping on the back arrow icon (top left)
 
 
 ### [5. Cancelled and Deleted Orders Page (Peruutetut ja poistetut tilaukset](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/093b754d-c6f4-47c3-84ef-f6875242dc0d/)
 
-- option 1: user's **past and present events** are passed as props from Orders Page 1 (Tilaukset 1)
+a. option: user's **past and present events** are passed as props from [Orders Page 1 (Tilaukset 1)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/81977181-6f57-4761-a834-4c1fab0bf2a3/)
 
-- option 2: client gets seller's **past and present events** from the server (GET, api/events/seller/:id)
+b. option: client gets seller's **past and present events** from the server (GET, api/events/seller/:id)
+
+c. option: client gets seller's **cancelled and deleted orders** for each event from the server (GET, api/orders/seller/:id) and stores them in a reducer (sellerOrders)
 
 - only the events that have cancelled or deleted orders will be shown and sorted by date (descending order)
 
 - user can tap on an event to view cancelled or deleted orders for that event
-    - user gets directed to Cancelled Orders Page (Peruutut Tilaukset)
+
+  - user gets directed to [Cancelled Orders Page (Peruutut Tilaukset)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/9c05081e-d089-4991-8a26-ff65c5a29150/)
 
 
 ### [6. Cancelled Orders Page (Peruutut Tilaukset)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/9c05081e-d089-4991-8a26-ff65c5a29150/)
