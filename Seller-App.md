@@ -216,7 +216,7 @@ b. option 2: client gets those buyers that have **cancelled orders or deleted pr
 
   - user taps on Publish (Julkaise-nappi)
 
-    - client posts the new product listing/s to the server (POST, api/products/seller/:id, [{product a, product, b}]) and stores them in a reducer (sellerProducts)
+    - client posts the new product listing/s to the server (POST, api/products/seller/:id, [{product a, product, b}]) and stores the object in a reducer (sellerProducts)
 
     - user is notified of success and gets directed to [Products Page (Tuotteet)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/2a299c6e-f26e-42a0-97d5-a71e1069e0e8/)
 
@@ -235,13 +235,13 @@ b. option 2: client gets those buyers that have **cancelled orders or deleted pr
     
   b. option: client sends a request to get **currently listed products** from the server (GET, api/products/seller/:id) ie. every 3 minutes while user stays on the page    
     
-    - if order numbers have changed, client updates the store (sellerProducts)
+    - if order numbers have changed, client updates the reducer's state 
     
   c. option: **new feature suggestion**: user can tap on Update Order Numbers (esim. Päivitä tilausmäärät -nappi) to refresh the view 
 
     - client gets seller's **currently listed products** from the server 
 
-       - if order numbers have changed, client updates the store (sellerProducts)
+       - if order numbers have changed, client updates the reducer's state 
 
          - user is notified about new sales
 
@@ -276,11 +276,11 @@ b. option 2: client gets those buyers that have **cancelled orders or deleted pr
 
     - user can tap on Cancel (Peruuta)
 
-      a. option: user gets directed to [Products Page (Tuotteet)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/2a299c6e-f26e-42a0-97d5-a71e1069e0e8/) where the product they were viewing is extended
+      a. option: user stays at [Products Page (Tuotteet)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/2a299c6e-f26e-42a0-97d5-a71e1069e0e8/) and the product they were viewing is extended
 
-      b. option: user gets directed to [Products Page (Tuotteet)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/2a299c6e-f26e-42a0-97d5-a71e1069e0e8/)
+      b. option: user stays at [Product Description Page (Kuvaus)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/f59a2723-6350-4871-8c9c-a130ccd92c72/) of the product they decided not to delete
 
-      c. option: user stays at the page of the product they decided not to delete  
+      c. option: user gets directed to [Products Page (Tuotteet)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/2a299c6e-f26e-42a0-97d5-a71e1069e0e8/)
 
 - user can switch events at which the product is listed
 
@@ -295,33 +295,43 @@ b. option 2: client gets those buyers that have **cancelled orders or deleted pr
 
 ### [12. Edit Product Post Page (Muokkaa ilmoitusta)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/8d89aaa5-ab95-4d7e-a7b5-fc72d42ac6e2/)
 
-- user edits an existing product listing (image, title, description, tax, price, unit measure and quantity)
+- user can edit an existing product listing form (image, title, description, tax, price, unit measure and quantity)
 
-- user selects Save Changes (Tallenna muutokset -nappi)
-    - client sends updated product object or changed data to the server (PUT or PATCH, api/products/seller/:id, productID)
-    - updated product object is stored in a reducer (sellerProducts)
+- user can tap on Save Changes (Tallenna muutokset -nappi)
 
-- option 1: user gets directed to Products Page (Tuotteet) where the product they were viewing is extended
+  - client sends updated product object to the server (PUT, api/products/seller/:id, {product}) and updates reducer's state (sellerProducts)
 
-- option 2: user gets directed back to Product Description Page (Kuvaus) to view changes to the listing
+a. option: user gets directed to [Products Page (Tuotteet)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/2a299c6e-f26e-42a0-97d5-a71e1069e0e8/) and the product they were viewing is extended
+
+b. option: user gets directed back to [Product Description Page (Kuvaus)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/f59a2723-6350-4871-8c9c-a130ccd92c72/) to view changes they have made
 
 
 ### [13. Upcoming Pickups Page (Tulevat noudot)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/71165a78-35c8-4629-9c02-19b43f118147/)
 
 - client gets user's **current orders** from the server (GET, api/orders/seller/:id)
-    - option 1: information about **current orders** must be up to date
-        - can server push data to the client as soon as orders change (Web Worker integration?)
-        - can the changed data be stored automatically in a reducer (sellerOrders)
-            - if yes, client can listen to updates with useEffect hook
-    
-    - option 2: information about **current orders** is updated ie. every 3 minutes while user stays on Upcoming Pickups Page (Tulevat noudot)
-        - client gets seller's **current orders** from the server (GET, api/orders/seller/:id)
-        - if there are changes, updated orders are stored in a reducer (sellerOrders)
-    
-    - option 2: **new feature suggestion**: user can tap on Update Orders (esim. Päivitä tilaukset -nappi) to refresh the view 
-        - client gets seller's **current orders** from the server (GET, api/orders/seller/:id)
-        - if there are changes, updated orders are stored in a reducer (sellerOrders)
 
+  a. option: information about **current orders** must be up to date
+
+    - **question:** can server push data to the client as soon as orders have changed? (Web Socket integration)   
+ 
+      - **question:** can the changed data be stored automatically in a reducer? (sellerOrders)
+
+        - if yes, client can listen to updates with useEffect hook
+    
+  b. option: client sends a request to get **current orders** from the server (GET, api/orders/seller/:id) ie. every 3 minutes while user stays on the page    
+    
+    - if orders have changed, client updates reducer's state 
+    
+  c. option: **new feature suggestion**: user can tap on Update Orders (esim. Päivitä tilaukset -nappi) to refresh the view 
+
+    - client gets seller's **current orders** from the server 
+
+       - if order numbers have changed, client updates reducer's state 
+
+         - user is notified about new sales
+
+       - if numbers haven't changed, user is notified
+ 
 
 ### [14. Own Public Profile Page (Oma julkinen profiili)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/63bbb74d-157d-462c-beb2-576f55a27e21/)
 
