@@ -64,7 +64,7 @@ a. option: user's **current orders and buyers** for the events are passed as pro
 
 b. option: client gets **current orders and buyers** from the server (??)
 
-[1. Products Tab (Tuotteet-välilehti)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/b6cc7f55-a9ec-40a0-87c0-60e8e50e8deb/)
+1. [Products Tab (Tuotteet-välilehti)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/b6cc7f55-a9ec-40a0-87c0-60e8e50e8deb/)
 
     - initially user can see which products have been ordered for the upcoming event and at what quantity
 
@@ -73,7 +73,7 @@ b. option: client gets **current orders and buyers** from the server (??)
 
     - if user taps on the arrow icon on the right side of the buyer info, they get directed to [Buyers Tab (Tilaajat-välilehti)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/d34bd634-9d77-48f0-a28c-fee7fc72233f/) where the order details of the chosen buyer are shown extended
 
-[2. Buyers Tab (Tilaajat-välilehti)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/993b2557-2360-4d33-be2b-13402b4c4520/)
+2. [Buyers Tab (Tilaajat-välilehti)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/993b2557-2360-4d33-be2b-13402b4c4520/)
     - initially user can see a list of buyers who have ordered products to be delivered at the upcoming event 
     
     - if user taps on the down arrow on the right side next to the buyer's name, the buyer's order will be shown extended
