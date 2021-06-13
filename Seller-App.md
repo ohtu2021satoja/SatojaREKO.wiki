@@ -34,13 +34,13 @@
 
 ### [2. Orders Page 1 (Tilaukset 1)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/81977181-6f57-4761-a834-4c1fab0bf2a3/)
 
-a. option: client gets user's **current orders** from the server (GET, api/orders/seller/:id) 
+a. option: client gets user's **current orders** from the server (GET, /api/orders/seller/:id) 
 
   - if no orders are returned form the server, user is prompted to add products
 
   - if server returns orders, client stores them in a reducer (sellerOrders)
 
-b. option: as above, but all user's orders (past and present, cancelled and deleted) are returned and stored in a reducer
+b. option: as above, but all user's orders (past and present, cancelled and deleted) are returned and stored in a reducer (sellerOrders)
 
 - if orders exist, they are sorted by **current events** (ascending order)
 
@@ -60,11 +60,11 @@ b. option: as above, but all user's orders (past and present, cancelled and dele
 
 a. option: client fetches user's **current orders** from a reducer (sellerOrders)
 
-  - if no orders are returned, client gets user's **current orders** from the server (GET, api/orders/seller/:id) and stores them in a reducer
+  - if no orders are returned, client gets user's **current orders** from the server (GET, api/orders/seller/:id) and stores them in a reducer (sellerOrders)
 
 b. option: user's **current orders** are passed as props from [Orders Page 1 (Tilaukset 1)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/81977181-6f57-4761-a834-4c1fab0bf2a3/) or [Producer's Public Profile Page (Tuottajan Julkinen Profiili)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/63bbb74d-157d-462c-beb2-576f55a27e21/)
 
-c. option: client gets user's **current orders** from the server (GET, api/orders/seller/:id) and stores them in a reducer
+c. option: client gets user's **current orders** from the server (GET, /api/orders/seller/:id) and stores them in a reducer (sellerOrders)
 
 1. [Products Tab (Tuotteet-välilehti)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/b6cc7f55-a9ec-40a0-87c0-60e8e50e8deb/)
 
@@ -101,13 +101,13 @@ c. option: client gets user's **current orders** from the server (GET, api/order
 
 a. option: client fetches user's **past orders** from a reducer (sellerOrders)
 
-  - if no orders are returned, client gets user's **past orders** from the server (GET, api/orders/seller/:id)
+  - if no orders are returned, client gets user's **past orders** from the server (GET, /api/orders/seller/:id)
 
-    - if orders are returned, client stores them in a reducer
+    - if orders are returned, client stores them in a reducer (sellerOrders)
 
 b. option: user's **past orders** are passed as props from [Orders Page 1 (Tilaukset 1)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/81977181-6f57-4761-a834-4c1fab0bf2a3/) or [Producer's Public Profile Page (Tuottajan Julkinen Profiili)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/63bbb74d-157d-462c-beb2-576f55a27e21/)
 
-c. option: client gets seller's **past orders** from the server (GET, api/orders/seller/:id) and stores them in a reducer
+c. option: client gets seller's **past orders** from the server (GET, /api/orders/seller/:id) and stores them in a reducer (sellerOrders)
 
 - if user has had orders in the past, they are shown a list of past events sorted by date (descending order)
 
@@ -135,13 +135,13 @@ c. option: client gets seller's **past orders** from the server (GET, api/orders
 
 a. option: client fetches user's **cancelled and deleted orders** from a reducer (sellerOrders)
 
-  - if no orders are returned, client gets user's **cancelled and deleted orders** from the server (GET, api/orders/seller/:id)
+  - if no orders are returned, client gets user's **cancelled and deleted orders** from the server (GET, /api/orders/seller/:id)
 
-    - if orders are returned, client stores them in a reducer
+    - if orders are returned, client stores them in a reducer (sellerOrders)
 
 b. option: user's **cancelled and deleted orders** are passed as props from [Orders Page 1 (Tilaukset 1)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/81977181-6f57-4761-a834-4c1fab0bf2a3/)
 
-c. option: client gets seller's **cancelled and deleted orders** from the server (GET, api/orders/seller/:id) and stores them in a reducer
+c. option: client gets seller's **cancelled and deleted orders** from the server (GET, /api/orders/seller/:id) and stores them in a reducer (sellerOrders)
 
 - if cancelled or deleted orders exist, they are shown a list of past events sorted by date (descending order)
 
@@ -156,7 +156,7 @@ c. option: client gets seller's **cancelled and deleted orders** from the server
 
 a. option: those buyers that have **cancelled orders or deleted products** posted by the user are passed as props from [Cancelled and Deleted Orders Page (Peruutetut ja poistetut tilaukset)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/093b754d-c6f4-47c3-84ef-f6875242dc0d/)
 
-b. option 2: client gets those buyers that have **cancelled orders or deleted products** posted by the user from the server (GET, api/orders/seller/:id)
+b. option 2: client gets those buyers that have **cancelled orders or deleted products** posted by the user from the server (GET, api/orders/seller/:id) and stores them in a reducer (sellerOrders)
 
 - user can tap on the down arrow icon next to the buyer's name 
 
@@ -216,14 +216,14 @@ b. option 2: client gets those buyers that have **cancelled orders or deleted pr
 
   - user taps on Publish (Julkaise-nappi)
 
-    - client posts the new product listing/s to the server (POST, api/products/seller/:id, [{product a, product, b}]) and stores the object in a reducer (sellerProducts)
+    - client posts the new product listing/s to the server (POST, /api/products/seller/:id, [{product a, product, b}]) and updates reducer's state (sellerProducts)
 
     - user is notified of success and gets directed to [Products Page (Tuotteet)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/2a299c6e-f26e-42a0-97d5-a71e1069e0e8/)
 
 
 ### [10. Products Page (Tuotteet)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/2a299c6e-f26e-42a0-97d5-a71e1069e0e8/)
 
-- client gets seller's **currently listed products** from the server (GET, api/products/seller/:id)
+- client gets seller's **currently listed products** from the server (GET, /api/products/seller/:id)
 
   a. option: information about **product sales** must be up to date
 
@@ -233,15 +233,15 @@ b. option 2: client gets those buyers that have **cancelled orders or deleted pr
 
         - if yes, client can listen to updates with useEffect hook
     
-  b. option: client sends a request to get **currently listed products** from the server (GET, api/products/seller/:id) ie. every 3 minutes while user stays on the page    
+  b. option: client sends a request to get **currently listed products** from the server (GET, /api/products/seller/:id) ie. every 3 minutes while user stays on the page    
     
-    - if order numbers have changed, client updates the reducer's state 
+    - if order numbers have changed, client updates the reducer's state (sellerProducts)
     
   c. option: **new feature suggestion**: user can tap on Update Order Numbers (esim. Päivitä tilausmäärät -nappi) to refresh the view 
 
     - client gets seller's **currently listed products** from the server 
 
-       - if order numbers have changed, client updates the reducer's state 
+       - if order numbers have changed, client updates the reducer's state (sellerProducts)
 
          - user is notified about new sales
 
@@ -268,7 +268,7 @@ b. option 2: client gets those buyers that have **cancelled orders or deleted pr
 
     - user can tap on Delete (Jatka / Poista)
 
-      - client deletes the product from the server (DELETE, api/products/seller/:id, "productID")
+      - client deletes the product from the server (DELETE, /api/products/seller/:id, "productID")
 
       - client updates reducer's state (sellerProducts)
 
@@ -299,7 +299,7 @@ b. option 2: client gets those buyers that have **cancelled orders or deleted pr
 
 - user can tap on Save Changes (Tallenna muutokset -nappi)
 
-  - client sends updated product object to the server (PUT, api/products/seller/:id, {product}) and updates reducer's state (sellerProducts)
+  - client sends updated product object to the server (PUT, /api/products/seller/:id, {product}) and updates reducer's state (sellerProducts)
 
 a. option: user gets directed to [Products Page (Tuotteet)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/2a299c6e-f26e-42a0-97d5-a71e1069e0e8/) and the product they were viewing is extended
 
@@ -308,7 +308,7 @@ b. option: user gets directed back to [Product Description Page (Kuvaus)](https:
 
 ### [13. Upcoming Pickups Page (Tulevat noudot)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/71165a78-35c8-4629-9c02-19b43f118147/)
 
-- client gets user's **current orders** from the server (GET, api/orders/seller/:id)
+- client gets user's **current orders** from the server (GET, /api/orders/seller/:id)
 
   a. option: information about **current orders** must be up to date
 
@@ -318,34 +318,39 @@ b. option: user gets directed back to [Product Description Page (Kuvaus)](https:
 
         - if yes, client can listen to updates with useEffect hook
     
-  b. option: client sends a request to get **current orders** from the server (GET, api/orders/seller/:id) ie. every 3 minutes while user stays on the page    
+  b. option: client sends a request to get **current orders** from the server (GET, /api/orders/seller/:id) ie. every 3 minutes while user stays on the page    
     
-    - if orders have changed, client updates reducer's state 
+    - if orders have changed, client updates reducer's state (sellerOrders)
     
   c. option: **new feature suggestion**: user can tap on Update Orders (esim. Päivitä tilaukset -nappi) to refresh the view 
 
     - client gets seller's **current orders** from the server 
 
-       - if order numbers have changed, client updates reducer's state 
+       - if order numbers have changed, client updates reducer's state (sellerOrders)
 
          - user is notified about new sales
 
        - if numbers haven't changed, user is notified
  
 
-### [14. Own Public Profile Page (Oma julkinen profiili)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/63bbb74d-157d-462c-beb2-576f55a27e21/)
+### [14. Producer's Public Profile Page (Tuottajan julkinen profiili)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/63bbb74d-157d-462c-beb2-576f55a27e21/)
+
+- producer can preview their own public profile
 
 - contains profile photo, company name, address, ZIP code, phone, email, company name, address, ZIP code, business ID, web page and about section
 
 - client fetches user object from a reducer (AuthedUser)
 
-- client fetches user's **current events** from a reducer (sellerEvents)
-    - if no events are returned, client gets user's **current events** from the server (GET, api/events/seller/:id) 
-        - if no events are returned form the server, user is prompted to add products
-        - if server returns user's events, client stores them in a reducer (sellerEvents)
+a. option: client gets user's **current orders** from the server (GET, /api/orders/seller/:id) 
 
-- if events are returned, they will be shown on the page
+  - if no orders are returned form the server, user is prompted to add REKO events and products
 
-- if user taps on an event, they get directed to Orders Page 2 (Tilaukset 2)
+  - if server returns orders, client stores them in a reducer (sellerOrders)
 
-- user can return to the previous page by tapping on the back arrow
+b. option: as above, but all user's orders (past and present, cancelled and deleted) are returned and stored in a reducer (sellerOrders)
+
+- if orders exist, they are sorted by **current events** (ascending order)
+
+- user can tap on an event to view current orders for that event
+
+  - user gets directed to [Orders Page 1 (Tilaukset 1)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/81977181-6f57-4761-a834-4c1fab0bf2a3/)
