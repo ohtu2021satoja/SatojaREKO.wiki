@@ -2,11 +2,11 @@
 
 - user authorises registration with Facebook
 
-  - option 1: client sends user's Facebook id to the server (GET, /api/register, "id")
+  a. option: client sends user's Facebook id to the server (GET, /api/register, "id")
 
     - server fetches data from Facebook API (name, surname, email) and sends it to the client
 
-  - option 2: client fetches data from Facebook API (name, surname, email) with user's Facebook id
+  b. option: client fetches data from Facebook API (name, surname, email) with user's Facebook id
 
 - user is asked to complete the registration form (phone, terms) before submitting
 
@@ -32,9 +32,9 @@
 
 - client fetches user object from a reducer (AuthedUser)
 
-  - option 1: user gets directed to [Home Page (Etusivu)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/)
+  a. option: user gets directed to [Home Page (Etusivu)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/)
 
-  - option 2: user gets directed to a page based on their status (seller / buyer)
+  b. option: user gets directed to a page based on their status (seller / buyer)
 
     - if user is a seller, they get directed to [Orders Page 1 (Tilaukset 1)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/81977181-6f57-4761-a834-4c1fab0bf2a3/)
 
@@ -68,6 +68,6 @@
 
   - if delivery fails, user is notified 
 
-- option 1: user can navigate back to the previous page by tapping on a back arrow  
+a. option: user can navigate back to the previous page by tapping on a back arrow  
 
-- option 2: user gets directed to the previous page after message has been sent
+b. option: user gets directed to the previous page after message has been sent
