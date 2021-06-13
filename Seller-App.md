@@ -1,4 +1,4 @@
-### [0. Welcome Page (Täällä taas!)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/9921b2e1-10fe-4eb9-8ff8-a62bb0112259/)
+### [0. Producer's Welcome Page (Täällä taas!)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/9921b2e1-10fe-4eb9-8ff8-a62bb0112259/)
 
 - **suggestion**: this page is only shown to those users, who have no markets assigned (new seller)
 
@@ -6,10 +6,10 @@
 
 - prompts user to start selling by choosing the markets they want to sell in
 
-  - there is a link to [Seller's Profile Page (Tuottajan profiili)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/b362c90a-cce0-4cf2-aa09-f3a270cdec31/)
+  - there is a link to [Producer's Profile Page (Tuottajan profiili)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/b362c90a-cce0-4cf2-aa09-f3a270cdec31/)
 
 
-### [1. Seller's Profile Page (Tuottajan profiili)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/b362c90a-cce0-4cf2-aa09-f3a270cdec31/)
+### [1. Producer's Profile Page (Tuottajan profiili)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/b362c90a-cce0-4cf2-aa09-f3a270cdec31/)
 
 - user can add a photo and update their info
 
@@ -29,7 +29,7 @@
 
 - client sends updated user object to the server (PUT, /api/users/:id, {user})
 
-- **new feature suggestion**: user has an option to preview their [Public Profile Page (Julkinen Profiili)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/63bbb74d-157d-462c-beb2-576f55a27e21/)
+- **new feature suggestion**: user has an option to preview their [Producer's Public Profile Page (Tuottajan Julkinen Profiili)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/63bbb74d-157d-462c-beb2-576f55a27e21/)
 
 
 ### [2. Orders Page 1 (Tilaukset 1)](https://xd.adobe.com/view/266f9915-de6e-42aa-52b2-7ec583316367-505e/screen/81977181-6f57-4761-a834-4c1fab0bf2a3/)
