@@ -90,8 +90,15 @@
 - Tuotteen lisäämis sivulla näkyy vain tuottajan omat reko-tilaisuudet (tuottaja)
 
 
-### 11. Unknown / Muuta / Mietinnässä
+### 11. Muuta / Mietinnässä
 
 - Tuottaja voi perua tilauksen tai poistaa tuotteen (tuottaja)
 
 - Tilaaja voi perua tilauksen tai ilmoittaa myöhästymisestä tjs - tuotteita voi ostaa rekotilaisuuden tuotelistasta (tilaaja)
+
+
+### X. Unknown (seuraavassa sovellusversiossa)
+
+- Tuotteiden poisto
+
+- Web Sockets
