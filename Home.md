@@ -14,7 +14,7 @@
 
 - admin luo reko-tilaisuuksia (admin -paneeli)
 
-- tilaisuuden oma sivu (tuottaja, tilaaja)
+- tilaisuuden oma sivu (tilaaja)
 
 - kartasta pääsee tilaisuuden omalle sivulle (tilaaja)
 
@@ -102,3 +102,5 @@
 - Tuotteiden poisto
 
 - Web Sockets
+
+- ajoitetut push-ilmoitukset
